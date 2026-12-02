@@ -6,10 +6,26 @@
 */
 "use strict";
 
+const main = document.getElementById("main");
+
 fetch("livres.json")
     .then(function (reponse) {
         return reponse.json();
     })
-    .then(function (films) {
-        console.log(films);
+    .then(function (livres) {
+        let htmlContent = "";
+        for (const livre of livres) {
+            htmlContent += '<div class="card" style="width: 18rem;">' +
+                '<div class="card-header">' +
+                livre.titre +
+                '</div>' +
+                '<ul class="list-group list-group-flush">' +
+                '<li class="list-group-item">Auteur: ' + livre.auteur + '</li>' +
+                '<li class="list-group-item">Annee: ' + livre.annee + '</li>' +
+                '<li class="list-group-item">Genre: ' + livre.genre + '</li>' +
+                '<li class="list-group-item">Pages: ' + livre.pages + '</li>' +
+                '</ul>' +
+                '</div>';
+        };
+        main.innerHTML += htmlContent;
     });
