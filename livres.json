@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "titre": "Le Petit Prince",
+        "auteur": "Antoine de Saint-Exupéry",
+        "annee": 1943,
+        "genre": "Conte",
+        "pages": 96
+    },
+    {
+        "id": 2,
+        "titre": "L'Étranger",
+        "auteur": "Albert Camus",
+        "annee": 1942,
+        "genre": "Roman",
+        "pages": 184
+    },
+    {
+        "id": 3,
+        "titre": "Vingt mille lieues sous les mers",
+        "auteur": "Jules Verne",
+        "annee": 1870,
+        "genre": "Aventure",
+        "pages": 512
+    }
+]
