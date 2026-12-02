@@ -6,7 +6,7 @@
 */
 "use strict";
 
-const main = document.getElementById("main");
+const divLivres = document.getElementById("livres");
 
 fetch("livres.json")
     .then(function (reponse) {
@@ -15,7 +15,8 @@ fetch("livres.json")
     .then(function (livres) {
         let htmlContent = "";
         for (const livre of livres) {
-            htmlContent += '<div class="card" style="width: 18rem;">' +
+            htmlContent +=
+                '<div class="card" style="width: 100%;">' +
                 '<div class="card-header">' +
                 livre.titre +
                 '</div>' +
@@ -27,5 +28,5 @@ fetch("livres.json")
                 '</ul>' +
                 '</div>';
         };
-        main.innerHTML += htmlContent;
+        divLivres.innerHTML += htmlContent;
     });
