@@ -17,6 +17,8 @@ fetch("livres.json")
         for (const livre of livres) {
             htmlContent +=
                 '<div class="card" style="width: 100%;">' +
+                //Besoin de son propre style
+                '<img src="" alt="Couverture du livre" style="aspect-ratio: 9/16; width: 10%;">' +
                 '<div class="card-header">' +
                 livre.titre +
                 '</div>' +
