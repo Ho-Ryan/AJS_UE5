@@ -11,6 +11,7 @@ Chart.defaults.borderColor = '#36A2EB';
 Chart.defaults.color = '#ffffff';
 
 const ventesMois = document.getElementById("graphMois");
+const ventesGenre = document.getElementById("graphGenre");
 
 fetch("librairie_du_lac_ventes_2026.json")
     .then(function (reponse) {
@@ -18,22 +19,43 @@ fetch("librairie_du_lac_ventes_2026.json")
     })
     .then(function (ventes) {
         let tabMois = totauxParMois(ventes)
-        let mois = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
+        let leMois = [];
         let nbvente = [];
-        for (const element of ventes) {
-            nbvente.push(element.montant);
+        for (const mois in tabMois) {
+            if (!Object.hasOwn(tabMois, mois)) continue;
+            leMois.push(mois);
+            nbvente.push(tabMois[mois]);
         }
         new Chart(ventesMois, {
             type: "bar",
             data: {
-                labels: mois,
+                labels: leMois,
                 datasets: [{
                     label: "Ventes",
                     data: nbvente,
                 }],
             },
         });
-        console.log(nbvente);
+
+        let tabGenre = totauxParCategorie(ventes);
+        nbvente = [];
+
+        for (const genre in tabGenre) {
+            if (!Object.hasOwn(tabGenre, genre)) continue;
+            leMois.push(genre);
+            nbvente.push(tabGenre[genre]);
+        }
+
+        new Chart(ventesGenre, {
+            type: "pie",
+            data: {
+                labels: ["Roman", "BD", "Jeunesse", "Papeterie"],
+                datasets: [{
+                    label: "Ventes",
+                    data: nbvente,
+                }],
+            },
+        });
     }
     );
 
